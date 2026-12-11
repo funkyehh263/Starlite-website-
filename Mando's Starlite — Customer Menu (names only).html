@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mando’s Starlite — Menu</title>
+<meta name="claude:search" content="Customer-facing digital menu for Mando’s Starlite, tagline Good Food. Great Vibes. Names-only menu list with no photos, in English and Spanish, black background with thin white type and red lines. Jump between categories like sides, chicken, plates, combos and burgers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--red:#d3202a;--line:#3a3a3a;--mute:#9a9a9a;--r:10px;
+--font:'Jost','Josefin Sans','Century Gothic','Avenir Next',Futura,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));color-scheme:dark;background:#000}
+body{margin:0;font-family:var(--font);font-weight:300;color:var(--fg);background:var(--bg);font-size:17px;line-height:1.5;overflow-x:hidden}
+button{font:inherit;color:inherit}
+#site{max-width:900px;margin:0 auto}
+h1,h2,h3{font-weight:200;text-transform:uppercase;margin:0}
+.hero{text-align:center;padding:64px 20px 48px;border-bottom:1px solid var(--red);position:relative}
+.lang{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.lg{background:none;border:1px solid var(--line);border-radius:16px;padding:6px 14px;font-size:12px;letter-spacing:.15em;cursor:pointer}
+.lg.on{background:var(--red);border-color:var(--red)}
+.hero h1{font-size:clamp(34px,9vw,76px);letter-spacing:.22em;line-height:1.1;padding-left:.22em}
+.rule{width:80px;height:1px;background:var(--red);margin:22px auto}
+.tag{letter-spacing:.35em;font-size:14px;text-transform:uppercase}
+.hero p{max-width:480px;margin:28px auto;color:#ddd}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:16px 44px;border-radius:var(--r);letter-spacing:.3em;text-transform:uppercase;font-weight:400;font-size:16px}
+nav#cats{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#000;border-bottom:1px solid var(--red);display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+nav#cats::-webkit-scrollbar{display:none}
+nav#cats a{flex:none;color:#fff;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:9px 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav#cats a.act{border-color:var(--red);background:var(--red)}
+section.cat{padding:44px 16px 8px}
+section.cat h2{font-size:clamp(24px,6vw,38px);letter-spacing:.2em;text-align:center}
+section.cat .rule{margin:14px auto 22px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 32px}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+.list .p{color:var(--red);white-space:nowrap;font-weight:500}
+.about,.info,footer{padding:56px 20px;text-align:center;border-top:1px solid var(--red);margin-top:40px}
+.about h2,.info h2{font-size:28px;letter-spacing:.22em}
+.about p{max-width:560px;margin:0 auto;color:#ddd}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:26px}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.box h3{font-size:15px;letter-spacing:.25em;margin-bottom:8px}
+.box p{margin:0;color:var(--mute)}
+footer{margin-top:0;font-size:13px;color:var(--mute);letter-spacing:.15em;text-transform:uppercase}
+footer b{display:block;color:#fff;font-weight:200;font-size:20px;letter-spacing:.3em;margin-bottom:6px}
+.fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));z-index:30;border:0;cursor:pointer}
+#menuFab{bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--red);color:#fff;border-radius:28px;padding:14px 24px;letter-spacing:.25em;text-transform:uppercase;font-size:14px}
+#topFab{bottom:calc(76px + env(safe-area-inset-bottom,0px));background:#000;border:1px solid var(--line);color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px}
+#sheet{position:fixed;inset:0;z-index:40;background:#000e;display:none;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+#sheetList{background:#000;border:1px solid var(--red);border-radius:16px 16px 0 0;width:min(100%,460px);max-height:80vh;overflow:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#sheetList a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.18em;font-size:16px}
+#sheetList .lgp{display:flex;gap:6px;margin:0 0 6px}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="site">
+  <header class="hero" id="top">
+    <div class="lang"><button class="lg" data-l="en" onclick="setLang('en')" aria-label="English">EN</button><button class="lg" data-l="es" onclick="setLang('es')" aria-label="Español">ES</button></div>
+    <h1>Mando’s<br>Starlite</h1>
+    <div class="rule"></div>
+    <div class="tag" data-t="tag">Good Food. Great Vibes.</div>
+    <p data-t="welcome">Welcome to Mando’s Starlite. Take a look at the menu, pick your favorites and let us know what you’re craving.</p>
+    <a class="btn" href="#menu" data-t="view">View Menu</a>
+  </header>
+  <nav id="cats" aria-label="Menu categories"></nav>
+  <main id="menu"></main>
+  <section class="about"><h2 data-t="about">About Us</h2><div class="rule"></div><p id="aboutText"></p></section>
+  <section class="info"><h2 data-t="visit">Visit Us</h2><div class="rule"></div><div class="cols" id="infoCols"></div></section>
+  <footer><b>Mando’s Starlite</b><span data-t="tag">Good Food. Great Vibes.</span></footer>
+</div>
+<button class="fab" id="topFab" aria-label="Back to top" onclick="scrollTo({top:0})">↑</button>
+<button class="fab" id="menuFab" data-t="menu" onclick="document.getElementById('sheet').classList.add('open')">Menu</button>
+<div id="sheet" onclick="if(event.target===this)this.classList.remove('open')"><div id="sheetList" role="dialog" aria-label="Jump to category"></div></div>
+
+<script>
+/* ===== MENU DATA: edit names and prices here. Leave the price "" to hide it. ===== */
+const INFO = {
+  about: ["Mando’s Starlite serves good food with great vibes. Replace this paragraph with your restaurant’s story.",
+          "Mando’s Starlite ofrece buena comida con un gran ambiente. Reemplaza este párrafo con la historia de tu restaurante."],
+  // [English heading, English text, Spanish heading, Spanish text]
+  boxes: [
+    ["Opening Hours","Hours to be added","Horario","Horario por agregar"],
+    ["Location","Address to be added","Ubicación","Dirección por agregar"],
+    ["Contact","Phone and social media to be added","Contacto","Teléfono y redes sociales por agregar"]
+  ]
+};
+const i = n => [n, ""];   // [name, price]
+const MENU = [
+ {id:"sides", title:"Sides", es:"Acompañamientos", items:["French Fries","Large Fries","Onion Rings","Chili Cheese Fries","Cheese Fries","Corn Dog","Chili Dog"].map(i)},
+ {id:"hot-dogs", title:"Hot Dogs & Other Items", es:"Hot Dogs y Otros", items:["Foot Dog","Burrito","Chimichanga","Chili Cheese Burrito","Cheese Burrito","Burrito Deluxe","Frito Pie","1 Piece Fish","1 Piece Shrimp","1 Chicken Strip","Jalapeno Poppers (3)","Mozzarella Sticks","Large Salad","Small Salad"].map(i)},
+ {id:"combos", title:"Starlite Combos", es:"Combos Starlite", items:["Hamburger Combo","Cheeseburger Combo","Double Meat Burger Combo","Bacon Burger & Ch. Combo","Double Meat Bacon Burger Combo","Mexican Burger Combo","Double Meat Mexicana Combo","Fish Sandwich Combo","Bar-B-Q Sandwich Combo","Mini Burger Combo","Brisket Sandwich Combo","Add Cheese"].map(i)},
+ {id:"daily", title:"Daily Special", es:"Especial del Día", items:["10 Pc Chicken Dark","2 Burritos","Foot Long Combo","1 Plate 2 Pc Mix"].map(i)},
+ {id:"drinks", title:"Drinks", es:"Bebidas", items:["En lata","Coke","Sprite","Dr Pepper","Diet Coke"].map(i)},
+ {id:"chicken", title:"Chicken", es:"Pollo", items:["1 Piece","1 Piece Breast","2 Piece Mixed","2 Piece Dark","2 Piece White","2 Piece Breast","3 Piece Mixed","3 Piece Dark","3 Piece White","3 Piece Breast","8 Piece Mixed","8 Piece Dark","8 Piece White","8 Piece Breast","10 Piece Mixed","10 Piece Dark","10 Piece White","10 Piece Breast","15 Piece Mixed","15 Piece Dark","15 Piece White / Breast"].map(i)},
+ {id:"nuggets", title:"Chicken Nuggets", es:"Nuggets de Pollo", items:["10 Pc","20 Pc","Combo"].map(i)},
+ {id:"plates", title:"Plates", es:"Platos", items:["1 Breast Plate","2 Pc Chicken Dinner","2 Pc Chicken Dinner Dark","2 Pc Chicken Dinner White","2 Pc Chicken Dinner Breast","3 Pc Chicken Plate","3 Pc Chicken Plate Dark","3 Pc Chicken Plate White","3 Pc Chicken Plate Breast","Brisket Plate","Fish Plate","Shrimp Plate","Fish and Shrimp Plate","4 Pc Chicken Strip Plate","Fish Shrimp Chicken Strip","Taco Pita","Panchos","Buffalo Wings","Torta Combo"].map(i)},
+ {id:"burgers", title:"Burgers & Sandwiches", es:"Hamburguesas y Sándwiches", items:["Hamburger","Cheeseburger","Double Meat","Double Meat Ch.","Bacon Burger","Bacon & Cheese","Double Meat Bacon","Double Meat Bacon & Ch.","Brisket Burger","Fish Sandwich","Chicken Sandwich","Bar-B-Q Sandwich","Mini Burger","Mini Cheese Burger","Torta","Add Cheese","Add Bacon","Cup of Cheese"].map(i)}
+];
+
+/* ===== SPANISH TEXT ===== */
+const T = {
+ en:{tag:"Good Food. Great Vibes.",welcome:"Welcome to Mando’s Starlite. Take a look at the menu, pick your favorites and let us know what you’re craving.",view:"View Menu",about:"About Us",visit:"Visit Us",menu:"Menu"},
+ es:{tag:"Buena comida. Buen ambiente.",welcome:"Bienvenido a Mando’s Starlite. Échale un vistazo al menú, elige tus favoritos y dinos qué se te antoja.",view:"Ver menú",about:"Sobre nosotros",visit:"Visítanos",menu:"Menú"}
+};
+const ESI = {"French Fries":"Papas Fritas","Large Fries":"Papas Fritas Grandes","Onion Rings":"Aros de Cebolla","Chili Cheese Fries":"Papas con Chili y Queso","Cheese Fries":"Papas con Queso",
+"Chili Cheese Burrito":"Burrito de Chili y Queso","Cheese Burrito":"Burrito de Queso","1 Piece Fish":"1 Pieza de Pescado","1 Piece Shrimp":"1 Pieza de Camarón","1 Chicken Strip":"1 Tira de Pollo","Jalapeno Poppers (3)":"Jalapeño Poppers (3)","Mozzarella Sticks":"Palitos de Mozzarella","Large Salad":"Ensalada Grande","Small Salad":"Ensalada Chica",
+"Hamburger Combo":"Combo de Hamburguesa","Cheeseburger Combo":"Combo de Hamburguesa con Queso","Double Meat Burger Combo":"Combo de Hamburguesa Doble Carne","Bacon Burger & Ch. Combo":"Combo de Hamburguesa con Tocino y Queso","Double Meat Bacon Burger Combo":"Combo de Hamburguesa Doble Carne con Tocino","Mexican Burger Combo":"Combo de Hamburguesa Mexicana","Double Meat Mexicana Combo":"Combo Mexicana Doble Carne","Fish Sandwich Combo":"Combo de Sándwich de Pescado","Bar-B-Q Sandwich Combo":"Combo de Sándwich Bar-B-Q","Mini Burger Combo":"Combo de Mini Hamburguesa","Brisket Sandwich Combo":"Combo de Sándwich de Brisket","Add Cheese":"Agregar Queso",
+"10 Pc Chicken Dark":"10 Pzs de Pollo (Carne Oscura)","Foot Long Combo":"Combo Foot Long","1 Plate 2 Pc Mix":"1 Plato 2 Pzs Mixto",
+"1 Piece":"1 Pieza","15 Piece White / Breast":"15 Piezas · Carne Blanca / Pechuga","10 Pc":"10 Pzs","20 Pc":"20 Pzs",
+"1 Breast Plate":"1 Plato de Pechuga","Brisket Plate":"Plato de Brisket","Fish Plate":"Plato de Pescado","Shrimp Plate":"Plato de Camarón","Fish and Shrimp Plate":"Plato de Pescado y Camarón","4 Pc Chicken Strip Plate":"Plato de 4 Tiras de Pollo","Fish Shrimp Chicken Strip":"Pescado, Camarón y Tira de Pollo","Buffalo Wings":"Alitas Buffalo","Torta Combo":"Combo de Torta",
+"Hamburger":"Hamburguesa","Cheeseburger":"Hamburguesa con Queso","Double Meat":"Doble Carne","Double Meat Ch.":"Doble Carne con Queso","Bacon Burger":"Hamburguesa con Tocino","Bacon & Cheese":"Tocino y Queso","Double Meat Bacon":"Doble Carne con Tocino","Double Meat Bacon & Ch.":"Doble Carne con Tocino y Queso","Brisket Burger":"Hamburguesa de Brisket","Fish Sandwich":"Sándwich de Pescado","Chicken Sandwich":"Sándwich de Pollo","Bar-B-Q Sandwich":"Sándwich Bar-B-Q","Mini Burger":"Mini Hamburguesa","Mini Cheese Burger":"Mini Hamburguesa con Queso","Add Bacon":"Agregar Tocino","Cup of Cheese":"Vasito de Queso"};
+const SUF = {Mixed:"Mixto",Dark:"Carne Oscura",White:"Carne Blanca",Breast:"Pechuga"};
+function tr(n){
+  if(lang!=="es") return n;
+  if(ESI[n]) return ESI[n];
+  let m = n.match(/^(\d+) Piece (Mixed|Dark|White|Breast)$/);
+  if(m) return m[1]+" "+(m[1]==="1"?"Pieza":"Piezas")+" · "+SUF[m[2]];
+  m = n.match(/^(\d) Pc Chicken (Dinner|Plate)(?: (Dark|White|Breast))?$/);
+  if(m) return (m[2]==="Dinner"?"Cena":"Plato")+" de "+m[1]+" Pzs de Pollo"+(m[3]?" · "+SUF[m[3]]:"");
+  return n;
+}
+
+/* ===== DISPLAY CODE ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+let lang = (navigator.language||"en").toLowerCase().startsWith("es") ? "es" : "en";
+const ct = c => lang==="es" ? c.es : c.title;
+const LB = '<button class="lg" data-l="en" onclick="setLang(\'en\')">EN</button><button class="lg" data-l="es" onclick="setLang(\'es\')">ES</button>';
+function setLang(l){ lang=l; render(); }
+function render(){
+  document.documentElement.lang = lang;
+  $("#menu").innerHTML = MENU.map(c=>`<section class="cat" id="${c.id}"><h2>${esc(ct(c))}</h2><div class="rule"></div><ul class="list">${
+    c.items.map(([n,p])=>`<li><span>${esc(tr(n))}</span>${p?`<span class="p">${esc(p)}</span>`:""}</li>`).join("")}</ul></section>`).join("");
+  $("#cats").innerHTML = MENU.map(c=>`<a href="#${c.id}" data-id="${c.id}">${esc(ct(c))}</a>`).join("");
+  $("#sheetList").innerHTML = '<p class="lgp">'+LB+'</p>'+MENU.map(c=>`<a href="#${c.id}">${esc(ct(c))}</a>`).join("");
+  $("#aboutText").textContent = INFO.about[lang==="es"?1:0];
+  const k = lang==="es"?2:0;
+  $("#infoCols").innerHTML = INFO.boxes.map(r=>`<div class="box"><h3>${esc(r[k])}</h3><p>${esc(r[k+1])}</p></div>`).join("");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[lang][e.dataset.t]);
+  document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  watch();
+}
+$("#sheetList").addEventListener("click", ()=>$("#sheet").classList.remove("open"));
+let io;
+function watch(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+    document.querySelectorAll("#cats a").forEach(a=>a.classList.toggle("act",a.dataset.id===e.target.id));
+    const n=$("#cats"), a=n.querySelector("a.act"); if(a) n.scrollLeft = a.offsetLeft - n.clientWidth/2 + a.offsetWidth/2;
+  }}),{rootMargin:"-30% 0px -65% 0px"});
+  document.querySelectorAll("section.cat").forEach(s=>io.observe(s));
+}
+render();
+</script>
+</body>
+</html>
